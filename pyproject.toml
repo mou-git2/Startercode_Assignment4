@@ -5,10 +5,23 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "movie-booking-system"
 version = "1.0.0"
-description = "Assignment starter repository"
+description = "Movie Ticket Booking System - CSCN73010 Assignment 4"
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+]
+
+[project.scripts]
+movie-booking = "movie_booking.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

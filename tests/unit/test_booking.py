@@ -2,11 +2,11 @@ from movie_booking.movie import Movie
 from movie_booking.customer import Customer
 from movie_booking.booking_system import BookingSystem
 
-def test_successful_booking():
+def test_booking_system_successful_booking():
     res=BookingSystem().book_ticket(Customer('John',25),Movie('The Batman',20),2)
     assert res['success']
 
-def test_underage_customer():
+def test_booking_system_rejects_underage_customer():
     res=BookingSystem().book_ticket(Customer('Tim',10),Movie('The Batman',20),1)
     assert not res['success']
 
@@ -71,3 +71,19 @@ def test_not_enough_seats():
 
     assert not result["success"]
     assert result["message"] == "Not enough seats available"
+
+from movie_booking.booking_system import BookingSystem
+from movie_booking.customer import Customer
+from movie_booking.movie import Movie
+
+
+def test_booking_system_reduces_seats():
+    movie = Movie("The Batman", 20)
+    BookingSystem().book_ticket(Customer("John", 25), movie, 2)
+    assert movie.available_seats == 18
+
+
+def test_booking_system_sold_out():
+    res = BookingSystem().book_ticket(Customer("John", 25), Movie("The Batman", 0), 1)
+    assert not res["success"]
+    assert res["message"] == "Movie sold out"
