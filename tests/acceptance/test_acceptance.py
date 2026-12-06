@@ -121,11 +121,13 @@ def test_scenario_8_movie_sells_out_then_rejects_next_booking(app):
     app.given_a_customer_aged(25)
     # When the customer books 2 tickets
     app.when_the_customer_books(2)
-    # Then the booking should succeed and 0 seats should remain
+    # Then the booking should succeed
     app.then_the_booking_succeeds()
+    # And 0 seats should remain
     app.then_seats_remaining_are(0)
     # When the customer attempts to book 1 more ticket
     app.when_the_customer_books(1)
-    # Then the booking should fail with "Movie sold out"
+    # Then the booking should fail
     app.then_the_booking_fails()
+    # And the message should be "Movie sold out"
     app.then_the_message_is("Movie sold out")

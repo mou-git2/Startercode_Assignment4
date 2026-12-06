@@ -60,6 +60,7 @@ And a customer is 25 years old
 When the customer attempts to book 1 ticket
 Then the booking should fail
 And the message should be "Movie sold out"
+And 0 seats should remain
 
 ### Scenario 8 - Movie Sells Out Then Rejects Next Booking  (rules 4, 5)
 Given a movie has 2 available seats
